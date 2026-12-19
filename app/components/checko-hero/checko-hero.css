@@ -1,0 +1,86 @@
+/* Checko hero: waves to label.
+   Every rule is scoped under .ck-hero, so nothing else on the site is affected. */
+
+.ck-hero{
+  --ck-ink:#0b1f1a; --ck-sage-2:#a9cbbd; --ck-green:#4eab47; --ck-honey:#c9962b; --ck-ivory:#f7f5f0;
+  position:relative;height:340vh;              /* scroll length of the hero: lower = fewer scrolls */
+  font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+}
+.ck-hero *{box-sizing:border-box;margin:0;padding:0}
+.ck-hero .ck-g{color:var(--ck-green)}
+.ck-hero .ck-h{color:var(--ck-honey)}
+
+/* the pinned stage: brand depth gradient (Evergreen #0D4D35 → Deep Cyan #087F8C) under a black overlay.
+   --ck-shade is the overlay strength; if you change it, pass the same value as the `shade` prop to CheckoHero. */
+/* --ck-head: height kept clear for the fixed site header; the final row is centred in the space below it */
+.ck-hero .ck-stage{position:sticky;top:0;height:100vh;overflow:hidden;--ck-shade:.68;--ck-head:110px;
+  background:linear-gradient(rgba(0,0,0,var(--ck-shade)),rgba(0,0,0,var(--ck-shade))),linear-gradient(135deg,#0d4d35 0%,#087f8c 100%)}
+.ck-hero .ck-relief{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ck-hero .ck-vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 55%,transparent 55%,rgba(0,0,0,.8) 100%),linear-gradient(180deg,rgba(0,0,0,.6),transparent 26%,transparent 74%,rgba(0,0,0,.65))}
+
+/* the two lines over the waves */
+.ck-hero .ck-scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 34% at 50% 50%,rgba(0,0,0,.85),rgba(0,0,0,.5) 55%,transparent 100%)}
+.ck-hero .ck-lines{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);pointer-events:none;text-align:center;padding:0 6vw}
+.ck-hero .ck-line{position:absolute;left:6vw;right:6vw;top:50%;transform:translateY(-50%);opacity:0;
+  font-family:Sora,sans-serif;font-weight:600;font-size:clamp(34px,4.6vw,68px);line-height:1.08;letter-spacing:-.035em;color:var(--ck-ivory);
+  text-shadow:0 2px 30px rgba(0,0,0,.85)}
+.ck-hero .ck-line .ck-w{display:inline-block;white-space:pre}
+.ck-hero .ck-line .ck-w i{font-style:normal;display:inline-block;opacity:.18;transition:opacity .15s linear}
+.ck-hero .ck-line .ck-w i.on{opacity:1}
+
+/* final state: headline + label in one centred row (shared max-width, equal side padding, so the outer margins match) */
+.ck-hero .ck-row{position:absolute;left:0;right:0;top:var(--ck-head);bottom:0;margin:0 auto;max-width:1480px;padding:0 60px;
+  display:flex;align-items:center;justify-content:center;gap:4.8vw;pointer-events:none}
+.ck-hero .ck-row > *{pointer-events:auto}
+
+/* the label */
+.ck-hero .ck-tagbox{position:relative;flex:none;width:min(480px,36vw);aspect-ratio:650/582;perspective:1400px}
+.ck-hero .ck-tagzoom{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;transform-style:preserve-3d}
+.ck-hero .ck-tag{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}
+.ck-hero .ck-tag img{display:block;object-fit:contain}
+.ck-hero .ck-ly{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;backface-visibility:visible}
+.ck-hero .ck-lyw{transform-style:preserve-3d}
+.ck-hero .ck-lyw .ck-plate{position:absolute;inset:0;border-radius:5.5% / 6.2%;background:rgba(190,222,208,.07);border:1.5px solid rgba(190,222,208,.55);opacity:var(--k,0)}
+.ck-hero .ck-lyw img{position:absolute;inset:0;width:100%;height:100%}
+.ck-hero .ck-lyw img{filter:drop-shadow(0 0 calc(1.4px * var(--k,0)) rgba(255,255,255,var(--k,0))) drop-shadow(0 0 calc(5px * var(--k,0)) rgba(190,222,208,calc(var(--k,0) * .6)))}
+.ck-hero .ck-full{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateZ(.5px)}
+.ck-hero .ck-base{filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.ck-hero .ck-tagtilt{position:absolute;inset:0;transition:transform .5s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+.ck-hero .ck-shine{position:absolute;inset:0;transform:translateZ(1px);border-radius:6%;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.75),transparent 45%)}
+
+/* closing headline */
+/* width in em of the headline size, so the box hugs the 3 balanced lines and the gap to the label is the real gap */
+.ck-hero .ck-copy{position:relative;flex:none;width:10.8em;max-width:50%;font-size:clamp(34px,3.6vw,56px);opacity:0}
+.ck-hero .ck-copy h1{font-family:Sora,sans-serif;font-weight:600;font-size:1em;line-height:1.06;letter-spacing:-.035em;color:var(--ck-ivory)}
+.ck-hero .ck-copy h1 .ck-ch{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .5s, transform .6s cubic-bezier(.22,1,.36,1), filter .5s}
+.ck-hero .ck-copy.in h1 .ck-ch{opacity:1;transform:none;filter:none}
+.ck-hero .ck-copy h1 .ck-wd{display:inline-block;white-space:nowrap}
+
+/* pills, scroll cue, progress rail */
+.ck-hero .ck-pill{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ck-sage-2);
+  border:1px solid rgba(169,203,189,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ck-hero .ck-pill .ck-dot{width:7px;height:7px;border-radius:50%;background:var(--ck-green);box-shadow:0 0 0 3px rgba(78,171,71,.22)}
+.ck-hero .ck-hud{position:absolute;left:max(28px,calc((100% - 1480px)/2 + 60px));right:max(28px,calc((100% - 1480px)/2 + 60px));bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ck-hero .ck-hud-l{display:flex;gap:8px;flex-wrap:wrap}
+.ck-hero .ck-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--ck-sage-2)}
+.ck-hero .ck-mouse{width:20px;height:31px;border:1.5px solid var(--ck-sage-2);border-radius:11px;position:relative;opacity:.8}
+.ck-hero .ck-mouse::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--ck-sage-2);animation:ck-wheel 1.8s infinite}
+@keyframes ck-wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+.ck-hero .ck-rail{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.ck-hero .ck-rail b{width:3px;height:26px;border-radius:3px;background:rgba(169,203,189,.22);overflow:hidden;position:relative}
+.ck-hero .ck-rail b i{position:absolute;inset:0;background:var(--ck-green);transform-origin:top;transform:scaleY(0)}
+
+@media (max-width:860px){
+  .ck-hero .ck-row{display:contents}
+  .ck-hero .ck-copy{position:absolute;left:24px;right:24px;width:auto;max-width:none;top:16%;transform:none}
+  .ck-hero .ck-copy h1{font-size:clamp(34px,8.4vw,44px)}
+  .ck-hero .ck-tagbox{position:absolute;width:min(330px,72vw);left:50%;top:auto;bottom:16%;transform:translateX(-50%)}
+  .ck-hero .ck-rail{display:none}
+  .ck-hero .ck-hud{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ck-hero .ck-copy h1 .ck-ch{transition:none}}
+.ck-hero .ck-hud{display:none!important}

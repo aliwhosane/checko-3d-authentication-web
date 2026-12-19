@@ -1,0 +1,52 @@
+/* Light at an angle: the pointer is the lamp you tilt a Checko label under.
+   It floats with its own shadow; raised things near it throw shadows away
+   from it and catch a sheen with a thin green edge. */
+
+.ck-cur { position: fixed; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  pointer-events: none; opacity: 0; display: none; place-items: center; will-change: transform;
+  transition: width .4s cubic-bezier(.2,.8,.2,1), height .4s cubic-bezier(.2,.8,.2,1),
+              background-color .3s, border-color .3s, opacity .25s; }
+html.ck-on .ck-cur { display: grid; }
+html.ck-on.ck-in .ck-cur { opacity: 1; }
+
+#ck-ring { z-index: 9991; border: 1px solid #0b1f1a99; background: #ffffff1f; }
+#ck-ring::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor;
+  color: #0b1f1a; transition: opacity .2s, transform .3s; }
+html.ck-dk #ck-ring { border-color: #ffffffbf; background: #ffffff14; }
+html.ck-dk #ck-ring::after { color: #fff; }
+
+#ck-shade { z-index: 9990; border: 2px solid #0b1f1a52; filter: blur(var(--ckb, 3px)); }
+html.ck-dk #ck-shade { border-color: #0000008c; }
+
+.ck-cur.is-hot { width: 54px; height: 54px; }
+#ck-ring.is-hot { background: #0b1f1a0f; border-color: #0b1f1ad9; }
+html.ck-dk #ck-ring.is-hot { background: #ffffff1f; border-color: #fff; }
+#ck-ring.is-hot::after { opacity: 0; transform: scale(0); }
+
+#ck-ring .ck-tick { position: absolute; width: 13px; height: 13px; fill: none; stroke: #4eab47;
+  stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 14; stroke-dashoffset: 14; opacity: 0;
+  transition: stroke-dashoffset .26s cubic-bezier(.2,.8,.2,1), opacity .3s .32s; }
+html.ck-dk #ck-ring .ck-tick { stroke: #7be070; }
+#ck-ring.is-pop .ck-tick { stroke-dashoffset: 0; opacity: 1;
+  transition: stroke-dashoffset .26s cubic-bezier(.2,.8,.2,1), opacity 0s; }
+
+/* the sheen layer, injected into each surface */
+.ck-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: var(--cka, 0); z-index: 1; }
+.ck-sheen::before, .ck-sheen::after { content: ''; position: absolute; inset: 0;
+  border-radius: inherit; pointer-events: none; }
+.ck-sheen::after { background: radial-gradient(210px circle at var(--ckx, 50%) var(--cky, 50%),
+  #ffffff2e, transparent 65%); }
+.ck-sheen::before { padding: 1.5px;
+  background: radial-gradient(190px circle at var(--ckx, 50%) var(--cky, 50%),
+    #4eab47, #4eab4773 30%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+@media (hover: hover) and (pointer: fine) {
+  html.ck-on, html.ck-on * { cursor: none !important; }
+  html.ck-on input, html.ck-on textarea, html.ck-on select { cursor: auto !important; }
+}
+@media (hover: none), (pointer: coarse) { .ck-cur { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ck-cur { transition: none; } }

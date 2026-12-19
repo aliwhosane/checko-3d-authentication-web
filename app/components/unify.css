@@ -1,0 +1,35 @@
+/* One design for every inner page: the About look. These rules pull the page-specific blocks (written earlier with their own
+   colours and layouts) into it: light sections on the backdrop, white tickets, one green word, dark aurora hero, green CTA. */
+.abp main > section:not(.abp-hero):not(.abp-cta) { padding-inline: var(--pad); }
+.abp h1, .abp h2 { font-family: var(--display); }
+.abp .hl { color: #2f7a56; }
+.abp-hero .hl { color: var(--gold); }
+
+/* Solutions: the four colour panels become plain sections */
+.abp .svp-hero-card { width: 100%; padding: 0; background: none; box-shadow: none; }
+.abp .svp-jumpsec { padding-block: clamp(32px, 4vw, 56px) 0; }
+.abp .svp-jumpsec .svp-jumps { margin-top: 0; }
+.abp .svp-row { --chip-bg: #fff; --chip-fg: var(--evergreen); --chip-bd: #0d4d3522; padding-block: clamp(28px, 4vw, 56px); }
+.abp .svp-panel { background: none; box-shadow: none; padding: 0; color: var(--ink); overflow: visible; }
+.abp .svp-panel::before, .abp .svp-panel::after { display: none; }
+.abp .svp-panel h2 { color: var(--ink); font-size: clamp(28px, 3.4vw, 46px); }
+.abp .svp-panel .svp-body { color: var(--body); }
+.abp .svp-row.dark .hl, .abp .svp-row.ink .hl { color: #2f7a56; }
+.abp .svp-panel .svp-tkt { filter: drop-shadow(0 14px 18px rgba(11, 31, 26, .1)); }
+.abp .svp-panel .problem-pill { background: #fff; }
+.abp .ft-cmp .svp-wrap, .abp .ft-cmp .abp-wrap { width: min(1180px, 100%); }
+.abp .ix-find, .abp .ix-stories, .abp .ix-use-sec { padding-block: clamp(56px, 7vw, 100px); }
+.abp .ix-use-sec { background: transparent; } .abp .ix-use-sec h2 { color: var(--ink); } .abp .ix-use-sec .hl { color: #2f7a56; }
+.abp .ix-use { background: #fff; border-color: #0d4d3516; color: var(--ink); box-shadow: 0 16px 26px -22px #0b1f1a66; } .abp .ix-use:hover { background: #fff; border-color: #4eab4788; }
+.abp .ix-use small { color: var(--gold); } .abp .ix-use p { color: var(--body); } .abp .ix-use .meter i { background: #0d4d3518; } .abp .ix-use em { color: #2f7a56; }
+.abp .ix-not { background: transparent; }
+@keyframes ct-lit { 0%, 100% { background: #fff; box-shadow: none; color: var(--evergreen); } 8%, 28% { background: #4eab47; box-shadow: 0 0 0 10px #4eab4733; color: #fff; } 40% { background: #fff; box-shadow: none; color: var(--evergreen); } }
+.abp .abp-hero h1 { color: #fff; } .abp .abp-hero h1 .abp-gold { color: var(--gold); }
+.abp .abp-hero .abp-kicker { color: var(--gold); }
+.abp .abp-cta h2 { color: #fff; }
+.abp .svp-hero-card, .abp .ix-harm { text-align: left; }
+
+/* closing CTA: heading and buttons share one centre line (a later `h2 { margin: 0 }` was pulling the heading left) */
+.abp .abp-cta .abp-wrap { text-align: center; }
+.abp .abp-cta h2 { margin-inline: auto; max-width: 14em; text-align: center; text-wrap: balance; }
+.abp .abp-cta .abp-actions { justify-content: center; }
