@@ -6,8 +6,8 @@ import './cursor.css';
 /** Surfaces that behave as raised things under the lamp. */
 const SURF = [
   'a[href]', 'button', '[role="tab"]',
-  '.bd-card', '.kc-card', '.yt-card', '.form-card', '.vix-card', '.ish-card',
-  '.sx2-panel', '.sx2-tab', '.veg-panel', '.vau-panel', '.vau-chip', '.bot-panel',
+  '.bd-card', '.kc-card', '.yt-card', '.form-card', '.ish-card',
+  '.sx2-panel', '.sx2-tab', '.bot-panel',
   '.ckd .cap', '.ish-tab', '.k-tile', '.fq-item', '.ft-card',
 ].join(',');
 

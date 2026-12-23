@@ -282,7 +282,6 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
   }
 
 
-
 /* ============ responsive ============ */
 @media (min-width: 1600px)   {
 
@@ -343,7 +342,6 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 }
 
 
-
 /* ============ reduced motion ============ */
 @media (prefers-reduced-motion: reduce)   {
   html { scroll-behavior: auto; }
@@ -392,7 +390,6 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 @media (prefers-reduced-motion: reduce)   { .scan-real .phone { transform: scale(.55); animation: none; } }
 
 
-
 /* narrower screens: the stage is too short to carry the controls over it, so they sit just under it */
 @media (max-width: 1100px)   {
   .scan-wrap .hero-ctrl { position: static; margin: 6px auto 0; }
@@ -438,219 +435,24 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 
 /* 01 authenticate: a tactile 3D label rises out of its window as a rotating depth mesh, AI
  * measures the raised relief, the mesh folds back and the label is sealed genuine. */
-.v-auth { position: relative; width: 100%; height: 100%; }
-.v-auth .vau-panel { position: relative; width: 100%; height: 100%; min-height: 360px; border-radius: 20px; overflow: hidden; background: radial-gradient(55% 45% at 50% 45%, #ffffff1f, transparent 70%), linear-gradient(165deg, #0a3523, #0d4d35 60%, #136b46); }
-.v-auth .vau-hud { position: absolute; left: 16px; top: 16px; z-index: 3; display: flex; gap: 8px; flex-wrap: wrap; }
-.v-auth .vau-chip { font-size: 12px; font-weight: 600; color: #dff5e8; background: #ffffff18; padding: 5px 11px; border-radius: 99px; transition: background .4s, color .4s; }
-.v-auth .vau-chip.hi { background: #fff; color: #1d4a3b; }
-.v-auth .vau-read { position: absolute; right: 16px; top: 64px; z-index: 3; text-align: right; color: #dff5e8; opacity: 0; transition: opacity .4s; }
-.v-auth .vau-read.on { opacity: 1; }
-.v-auth .vau-read b { display: block; font: 700 26px/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; }
-.v-auth .vau-read small { font-size: 11.5px; color: #a9cdbf; }
-.v-auth .vau-cl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-.v-auth .vau-hold { position: absolute; left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(64%, 268px); z-index: 1;
-  transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+
+
 /* the depth scan draws its mesh above the tag, so the tag steps down to make the room and comes back for the verdict */
-.v-auth:has(.vau-read.on) .vau-hold { transform: translate(-50%, calc(-50% + clamp(56px, 13vh, 132px))); }
-.v-auth .vau-lbl { position: relative; aspect-ratio: 300 / 168; border-radius: 16px; padding: 10px; background: #fff center / cover; box-shadow: 0 18px 36px #06201a66; overflow: hidden; }
-.v-auth .vau-in { height: 100%; background: #fff; border-radius: 10px; display: grid; grid-template-columns: 27% 9% minmax(0, 1fr); gap: 4%; padding: 6% 5% 6% 4%; color: #111; }
-.v-auth .vau-win { position: relative; border: 2.5px solid #4caf50; border-radius: 4px; overflow: hidden; background: #222; }
-.v-auth .vau-win canvas { display: block; width: 100%; height: 100%; }
-.v-auth .vau-vt { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 clamp(9px, 1.3vw, 13px)/1 var(--display); letter-spacing: .06em; text-align: center; color: #111; }
-.v-auth .vau-rt { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; min-height: 0; }
-.v-auth .vau-wm { display: block; }
-.v-auth .vau-wm img { display: block; width: clamp(34px, 44%, 68px); height: auto; }
-.v-auth .vau-qr { height: 100%; max-height: 52px; aspect-ratio: 1; image-rendering: pixelated; margin: 4px 0; }
-.v-auth .vau-sn { font: 600 clamp(8px, 1.1vw, 11px)/1 var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.v-auth .vau-vu { font: 800 clamp(5px, .65vw, 6.5px)/1.15 var(--sans); margin-top: 4px; text-align: center; }
-.v-auth .vau-sheen { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(105deg, transparent 35%, #ffffff99 50%, transparent 65%); background-size: 250% 100%; background-position: 120% 0; pointer-events: none; mix-blend-mode: soft-light; }
-.v-auth .vau-sheen.go { animation: vau-sh 1.4s ease-in-out; }@keyframes vau-sh { to { background-position: -30% 0; } }
-.v-auth .vau-seal { position: absolute; inset: -8px; border-radius: 22px; box-shadow: 0 0 0 3px #62b85a; opacity: 0; transform: scale(1.04); transition: all .5s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; }
-.v-auth .vau-seal.on { opacity: 1; transform: none; }
-.v-auth .vau-badge { position: absolute; right: -14px; top: -16px; width: 42px; height: 42px; border-radius: 50%; background: #62b85a; display: grid; place-items: center; box-shadow: 0 0 0 6px #62b85a33, 0 8px 18px #06201a55; transform: scale(0) rotate(-30deg); transition: transform .5s .15s cubic-bezier(.3, 1.7, .5, 1); z-index: 3; }
-.v-auth .vau-badge.on { transform: none; }
-.v-auth .vau-badge svg { width: 22px; height: 22px; }
-.v-auth .vau-verdict { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 6px); z-index: 3; font-size: 12.5px; font-weight: 600; color: #0d2a1c; background: #62b85a; padding: 5px 13px; border-radius: 99px; opacity: 0; transition: all .4s; white-space: nowrap; }
-.v-auth .vau-verdict.on { opacity: 1; transform: translate(-50%, 0); }
-.v-auth .vau-replay { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ffffff38; background: transparent; color: #fff; cursor: pointer; font-size: 16px; z-index: 4; }
-.v-auth .vau-replay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-
-@media (max-width: 420px)   { .v-auth .vau-hold { width: 78%; } .v-auth .vau-read { top: 56px; } }
 
 /* 02 engage: a scan opens a chat where the product confirms it's genuine, then registers the
  * warranty, adds loyalty points, plays a demo and saves a personalised offer. */
-.v-engage { position: relative; width: 100%; height: 100%; }
-.v-engage .veg-panel { position: relative; width: 100%; height: 100%; min-height: 360px; border-radius: 20px; overflow: hidden; background: radial-gradient(55% 45% at 50% 45%, #ffffff1f, transparent 70%), linear-gradient(165deg, #8a6212, #c9962b 65%, #e0b254); }
-.v-engage .veg-phone { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: min(calc(100% - 40px), 468px); aspect-ratio: 242 / 468; width: auto; max-width: calc(100% - 28px); border-radius: 36px; background: #0f2019; padding: 8px; box-shadow: 0 30px 60px #06201a66; }
-.v-engage .veg-scr { height: 100%; border-radius: 29px; background: #f3f6f4; overflow: hidden; color: #0f1f1b; padding: 32px 12px 14px; }
-.v-engage .veg-isl { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 60px; height: 17px; border-radius: 20px; background: #0f2019; }
-.v-engage .veg-top { display: flex; gap: 8px; align-items: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e9e5; }
-.v-engage .veg-av { width: 28px; height: 28px; border-radius: 9px; background: #1d4a3b; display: grid; place-items: center; flex: none; }
-.v-engage .veg-av i { width: 12px; height: 12px; border-radius: 3px; background: repeating-conic-gradient(#cdf3dc 0 25%, transparent 0 50%) 0 0 / 6px 6px; }
-.v-engage .veg-top b { display: block; white-space: nowrap; font-size: 12px; line-height: 1.2; }
-.v-engage .veg-top small { font-size: 10px; color: #5c6b66; }
-.v-engage .veg-vf { margin-left: auto; white-space: nowrap; font-size: 9.5px; font-weight: 600; color: #2d6b3c; background: #e2f2dd; padding: 3px 7px; border-radius: 99px; opacity: 0; transition: opacity .4s; }
-.v-engage .veg-vf.on { opacity: 1; }
-.v-engage .veg-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.v-engage .veg-msg { font-size: 11.5px; line-height: 1.45; background: #fff; border-radius: 13px 13px 13px 4px; padding: 8px 11px; width: max-content; max-width: 92%; }
-.v-engage .veg-it { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; background: #fff; border-radius: 13px; padding: 8px 10px; min-width: 0; }
-.v-engage .veg-ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
-.v-engage .veg-ic svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.v-engage .veg-it b, .v-engage .veg-it small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.v-engage .veg-it b { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.25; }
-.v-engage .veg-it small { display: block; font-size: 10px; color: #5c6b66; line-height: 1.3; }
-.v-engage .veg-x { opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .5s cubic-bezier(.3, 1.3, .5, 1); }
-.v-engage .veg-x.show { opacity: 1; transform: none; }
-.v-engage .veg-chk { width: 20px; height: 20px; border-radius: 50%; background: #e2f2dd; color: #2d6b3c; display: grid; place-items: center; font-size: 11px; transform: scale(0); transition: transform .35s .35s cubic-bezier(.3, 1.7, .5, 1); }
-.v-engage .show .veg-chk { transform: scale(1); }
-.v-engage .veg-pts { font: 700 13px var(--display); color: #8a6a12; font-variant-numeric: tabular-nums; }
-.v-engage .veg-bar { width: 40px; height: 4px; border-radius: 9px; background: #e1ebe7; overflow: hidden; }
-.v-engage .veg-bar i { display: block; height: 100%; width: 0; background: #2f7d86; transition: width 2.4s linear .3s; }
-.v-engage .show .veg-bar i { width: 70%; }
-.v-engage .veg-sv { font-size: 10px; font-weight: 600; padding: 4px 9px; border-radius: 99px; border: 1.5px solid #0f1f1b; transition: background .3s, color .3s; }
-.v-engage .veg-sv.done { background: #0f1f1b; color: #fff; }
-.v-engage .veg-typing { display: inline-flex; gap: 4px; padding: 10px 11px; background: #fff; border-radius: 13px 13px 13px 4px; width: max-content; }
-.v-engage .veg-typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa8a3; animation: veg-ty 1s infinite; }
-.v-engage .veg-typing i:nth-child(2) { animation-delay: .15s; }
-.v-engage .veg-typing i:nth-child(3) { animation-delay: .3s; }@keyframes veg-ty { 30% { transform: translateY(-3px); } }
-.v-engage .veg-replay { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ffffff38; background: transparent; color: #fff; cursor: pointer; font-size: 16px; z-index: 4; }
-.v-engage .veg-replay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-
-@media (max-width: 420px)   { .v-engage .veg-phone { width: 220px; } }
 
 /* 03 trace: isometric diorama — factory → warehouse → distributor → shelf, with a diverted unit */
-.v-trace { position: relative; width: 100%; height: 100%; }
-.v-trace .vtx-stage { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: radial-gradient(90% 80% at 35% 30%, #0a9aa8 0%, #087f8c 55%, #04545e 100%); color: #e9f7f8; }
-.v-trace .vtx-svg { display: block; width: 100%; height: 100%; }
-.v-trace .vtx-hud { position: absolute; top: 18px; left: 20px; max-width: calc(100% - 200px); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #a9cdbf; }
-.v-trace .vtx-live { display: inline-flex; align-items: center; gap: 7px; }
-.v-trace .vtx-live i { width: 8px; height: 8px; border-radius: 50%; background: #5fe0a0; box-shadow: 0 0 0 0 #5fe0a080; animation: vtx-live 1.6s infinite; }@keyframes vtx-live { to { box-shadow: 0 0 0 8px #5fe0a000; } }
-.v-trace .vtx-pill { padding: 5px 11px; border-radius: 999px; font-weight: 600; font-size: 12.5px; line-height: 1.3; white-space: normal; background: #ffffff14; color: #cfe9dd; transition: background .4s; }
-.v-trace .vtx-pill.alert { background: #b3264a; color: #fff; }
-.v-trace .vtx-pill.done { background: #5fe0a0; color: #06261c; }
-.v-trace .vtx-pass { position: absolute; top: 40px; right: 14px; width: min(168px, 32%); background: #f7fbfa; color: #0f1f1b; border-radius: 13px; padding: 9px; box-shadow: 0 16px 30px #0007; }
-.v-trace .vtx-pass h4 { font: 700 11px var(--sans); margin: 0; line-height: 1.25; }
-.v-trace .vtx-id { font-size: 8.5px; color: #5c6b66; margin: 2px 0 7px; font-variant-numeric: tabular-nums; line-height: 1.3; }
-.v-trace .vtx-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
-.v-trace .vtx-slot { position: relative; height: 38px; border: 1.5px dashed #cfd8d3; border-radius: 9px; padding: 5px 40px 5px 7px; font-size: 8.5px; font-weight: 600; color: #5c6b66; overflow: hidden; }
-.v-trace .vtx-slot.on { border-style: solid; border-color: #9fdcc2; background: #ecf9f2; color: #0f1f1b; }
-.v-trace .vtx-slot.vtx-gold { border-color: #ecd18a; background: #fdf6e3; }
-.v-trace .vtx-slot.vtx-gold .vtx-stamp { border-color: #b88a12; color: #b88a12; }
-.v-trace .vtx-stamp { position: absolute; right: 6px; top: 50%; margin-top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #12936a; color: #12936a; display: grid; place-items: center; text-align: center; font: 700 5px/1.1 var(--sans); letter-spacing: .02em; transform: rotate(-14deg) scale(2.2); transform-origin: center; opacity: 0; }
-.v-trace .vtx-stamp b { display: block; font-size: 5.8px; }
-.v-trace .vtx-slot.on .vtx-stamp { animation: vtx-stamp .45s cubic-bezier(.3, 1.6, .5, 1) forwards; }@keyframes vtx-stamp { to { opacity: .95; transform: rotate(-14deg) scale(1); } }
-.v-trace .vtx-warn { margin-top: 6px; border-radius: 8px; background: #b3264a; color: #fff; font-size: 8.5px; line-height: 1.3; padding: 5px 7px; display: none; align-items: center; gap: 5px; animation: vtx-in .4s ease-out; }
-.v-trace .vtx-warn.show { display: flex; }@keyframes vtx-in { from { opacity: 0; transform: translateY(-6px); } }
-.v-trace .vtx-replay { position: absolute; left: 18px; bottom: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ffffff30; background: #ffffff12; color: #fff; cursor: pointer; font-size: 17px; }
-.v-trace .vtx-replay:focus-visible { outline: 2px solid #5fe0a0; outline-offset: 2px; }
-.v-trace .vtx-beam { fill: #5fe0a0; opacity: 0; transition: opacity .3s; }
-.v-trace .vtx-gate.on .vtx-beam { animation: vtx-beam 1.1s ease-out forwards; }@keyframes vtx-beam { 0% { opacity: .85; } 100% { opacity: .18; } }
-.v-trace .vtx-win { fill: #2d5a4d; transition: fill .5s; }
-.v-trace .vtx-bld.on .vtx-win { fill: #5fe0a0; }
-.v-trace .vtx-bld.vtx-gold .vtx-win { fill: #e0b23a; }
-.v-trace .vtx-tag { opacity: .55; transition: opacity .5s; }
-.v-trace .vtx-tag.on { opacity: 1; }
-.v-trace .vtx-tag rect { fill: #0a211b; stroke: #ffffff30; }
-.v-trace .vtx-tag.on rect { stroke: #5fe0a0; }
-.v-trace .vtx-tag.vtx-gold rect { stroke: #e0b23a; }
-.v-trace .vtx-tn { font: 600 12px var(--sans); fill: #fff; }
-.v-trace .vtx-ts { font: 500 10.5px var(--sans); fill: #8fb5a6; }
-.v-trace .vtx-tag.on .vtx-ts { fill: #5fe0a0; }
-.v-trace .vtx-tag.vtx-gold .vtx-ts { fill: #e0b23a; }
-.v-trace .vtx-smoke circle { fill: #ffffff40; opacity: 0; animation: vtx-smoke 2.6s linear infinite; }
-.v-trace .vtx-smoke circle:nth-child(2) { animation-delay: .9s; }
-.v-trace .vtx-smoke circle:nth-child(3) { animation-delay: 1.8s; }@keyframes vtx-smoke { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: .8; } 100% { opacity: 0; transform: translate(14px, -30px) scale(1.8); } }
-.v-trace .vtx-fade { opacity: 0; transition: opacity .45s; }
-.v-trace .vtx-fade.show { opacity: 1; }
-.v-trace .vtx-zring { fill: none; stroke: #ff7c9c; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: vtx-zr 1.8s ease-out infinite; }@keyframes vtx-zr { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.4); } }
 
-
-@media (max-width: 860px)   {
-  /* the whole scene has to fit the card: nothing cropped at an edge, nothing pinned to the floor */
-  .v-trace, .v-trace .vtx-stage { height: auto; }
-  .v-trace .vtx-svg { height: auto; aspect-ratio: 1000 / 620; }
-  .v-trace .vtx-pass { position: static; width: auto; margin: 10px 0 0; box-shadow: none; }
-  .v-trace .vtx-replay { bottom: auto; top: 14px; left: auto; right: 14px; }
-  .v-trace .vtx-hud { position: static; padding: 6px 14px 12px; }
-
-  .v-engage, .v-engage .veg-panel { height: auto; min-height: 0; }
-  .v-engage .veg-panel { display: grid; place-items: center; padding: 20px 0; }
-  .v-engage .veg-phone { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; overflow: hidden;
-    width: min(240px, 70%); height: auto; aspect-ratio: 240 / 430; max-height: none; border-radius: 34px; padding: 8px; }
-  .v-engage .veg-scr { border-radius: 27px; }
-
-  .v-auth, .v-auth .vau-panel { height: auto; min-height: 420px; }
-  .v-auth:has(.vau-read.on) .vau-hold { transform: translate(-50%, calc(-50% + clamp(40px, 9vh, 80px))); }
-}
-
-
-@media (prefers-reduced-motion: reduce)   {
-  .v-trace * { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; }
-}
 
 /* 04 insights: India dot-matrix map + signal cards */
 /* pinned, the pane sets the height and the map takes what is left; unpinned, the map sets its own floor */
-.sx2-frame.pinned .v-ins .vix-map { min-height: 0; }
-.v-ins { position: relative; width: 100%; height: 100%; border-radius: 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: clamp(10px, 1.6vw, 18px); background: #5e1a2e; color: #f7e9ec; padding: clamp(14px, 2vw, 24px); overflow: hidden; }
-.v-ins .vix-map { position: relative; min-height: clamp(248px, 60vw, 320px); display: flex; flex-direction: column; }
-.v-ins .vix-canvas { display: block; flex: 1 1 0; min-height: 0; width: auto; height: auto; max-width: 100%; aspect-ratio: 650 / 560; align-self: center; }
-.v-ins .vix-hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #e6c3cb; margin-bottom: 6px; }
-.v-ins .vix-pill { padding: 5px 11px; border-radius: 999px; font-weight: 600; font-size: 11.5px; background: #ffffff14; color: #fbe3e8; transition: background .4s, color .4s; }
-.v-ins .vix-pill.alert { background: #fff; color: #7a2034; }
-.v-ins .vix-legend { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #d9b3bc; }
-.v-ins .vix-legend-bar { width: 90px; height: 6px; border-radius: 9px; background: linear-gradient(90deg, #ffffff30, #c4dfc0, #7fb46a, #d4a072, #e0b23a); }
-.v-ins .vix-tag { position: absolute; transform: translate(-50%, -50%); padding: 5px 8px; border-radius: 9px; font-size: 9.5px; line-height: 1.3; white-space: nowrap; background: #1d070dcc; border: 1px solid #ffffff2a; backdrop-filter: blur(6px); opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; }
-.v-ins .vix-tag b { display: block; font-weight: 600; font-size: 10.5px; color: #fff; }
-.v-ins .vix-tag span { color: #c9e6c3; }
-.v-ins .vix-tag.vix-tag-bad { background: #fff; border: 0; }
-.v-ins .vix-tag.vix-tag-bad b { color: #7a2034; }
-.v-ins .vix-tag.vix-tag-bad span { color: #a0485c; }
-.v-ins .vix-tag.show { opacity: 1; transform: translate(-50%, -112%); }
-.v-ins .vix-side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, 1vw, 10px); min-height: 0; align-content: end; margin-top: 0; }
-.v-ins .vix-card { background: #fff; color: #0f1f1b; border-radius: 16px; padding: 11px 14px; box-shadow: 0 16px 36px #1a050b55; transition: opacity .5s, transform .5s; }
-.v-ins .vix-card.wait { opacity: .18; transform: translateY(8px); }
-.v-ins .vix-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
-.v-ins .vix-live { display: inline-flex; align-items: center; gap: 6px; color: #2d6b3c; font-size: 11px; font-weight: 600; }
-.v-ins .vix-live i { width: 7px; height: 7px; border-radius: 50%; background: #5fae5a; animation: vix-live 1.6s infinite; }@keyframes vix-live { 0% { box-shadow: 0 0 0 0 #5fae5a90; } 100% { box-shadow: 0 0 0 7px #5fae5a00; } }
-.v-ins .vix-num { display: block; font: 700 clamp(24px, 3vw, 32px)/1 var(--display); margin: 7px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.v-ins .vix-sub { color: #5c6b66; font-size: 12px; }
-.v-ins .vix-spark { display: block; width: 100%; height: 32px; margin-top: 6px; }
-.v-ins .vix-spark-l { fill: none; stroke: #5fae5a; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 2.2s ease; }
-.v-ins .vix-spark-a { opacity: 0; transition: opacity 1s .8s; }
-.v-ins .vix-spark.on .vix-spark-l { stroke-dashoffset: 0; }
-.v-ins .vix-spark.on .vix-spark-a { opacity: 1; }
-.v-ins .vix-mid { font: 700 22px/1 var(--display); color: #2d6b3c; margin-top: 6px; }
-.v-ins .vix-cmp { display: grid; gap: 4px; margin-top: 6px; font-size: 10.5px; color: #5c6b66; }
-.v-ins .vix-cmp > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 7px; }
-.v-ins .vix-bar { display: block; height: 7px; border-radius: 9px; background: #c4dfc0; width: 0; transition: width 1s cubic-bezier(.3, 1.2, .5, 1); }
-.v-ins .vix-bar.vix-bar-b { background: #d4a072; }
-.v-ins .vix-sus { display: inline-flex; align-items: center; gap: 5px; background: #7a2034; color: #fff; font-weight: 600; font-size: 11.5px; padding: 5px 11px; border-radius: 999px; }
-.v-ins .vix-sus svg { width: 13px; height: 13px; }
-.v-ins .vix-card-suspect p { margin: 6px 0 0; font-size: 12px; color: #3f4b47; }
-.v-ins .vix-replay { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #ffffff30; background: #2a0b13aa; color: #fff; cursor: pointer; font-size: 16px; }
-.v-ins .vix-replay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.v-ins .vix-credit { position: absolute; left: clamp(14px, 2vw, 24px); bottom: 7px; font-size: 10px; color: #ffffff50; }
-.v-ins .vix-credit a { color: inherit; }
 
-
-@media (max-width: 860px)   {
-  .v-ins { grid-template-columns: minmax(0, 1fr); padding-bottom: 26px; }
-  .v-ins .vix-replay { top: 12px; bottom: auto; }
-  .v-ins .vix-tag { display: none; }
-  .v-ins .vix-side { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; align-content: start; }
-  .v-ins .vix-card { padding: 9px 9px 10px; border-radius: 13px; }
-  .v-ins .vix-card-top { font-size: 10px; gap: 4px; line-height: 1.2; }
-  .v-ins .vix-num { font-size: 19px; margin: 5px 0 1px; }
-  .v-ins .vix-sub { font-size: 9.5px; line-height: 1.25; }
-  .v-ins .vix-spark { height: 22px; }
-  .v-ins .vix-card-suspect p { font-size: 9.5px; line-height: 1.3; }
-}
 
 /* controls */
 @keyframes sx-fill { to { transform: translateY(-50%) scaleX(1); } }
-
 
 
 /* closing call to action, fading into the Industries colour */
@@ -658,22 +460,18 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 @media (max-width: 860px)   {
   .solutions { --cw: calc(100vw - var(--edge) - 36px); }
   .sx-copy h3 { font-size: 28px; }
-  .v-ins { grid-template-columns: 1fr; }
+  
 .vt-bad text { display: none; }
 }
 
 
 /* solutions: pinned rail */
 .solutions { --edge: var(--pad); --cw: min(1020px, calc(100vw - var(--edge) * 2 - 48px)); --gap: clamp(14px, 1.6vw, 22px); position: relative; background: #fff; padding: clamp(56px, 7vw, 96px) 0 0; overflow: clip; }
-.v-auth { height: min(100%, 320px); width: auto; max-width: 100%; }
-.v-engage { gap: 9px; width: min(100%, 380px); }
-.v-trace { width: min(100%, 500px); }
-.v-ins { width: min(100%, 480px); }
 
 
 @media (max-width: 860px)   {
   .solutions { --cw: calc(100vw - var(--edge) - 32px); }
-  .v-auth { height: 230px; } .v-trace { width: 100%; }
+   
 }
 
 /* ===== one flow: bands in brand colours ===== */
@@ -770,41 +568,15 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 .ab-list i { background: var(--green); }
 
 /* 01 Authenticate: the real Checko label, lit and scanned in place */
-.v-auth { position: relative; width: min(100%, 420px); height: min(100%, 330px); display: grid; place-items: center; }@keyframes va-sway { 0%, 100% { transform: perspective(900px) rotateY(-12deg) rotateX(5deg); } 50% { transform: perspective(900px) rotateY(8deg) rotateX(-2deg); } }@keyframes va-shine { 0% { background-position: 120% 0; } 55%, 100% { background-position: -60% 0; } }@keyframes va-scan { 0% { background-position: 0 -120%; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { background-position: 0 120%; opacity: 0; } }
+@keyframes va-sway { 0%, 100% { transform: perspective(900px) rotateY(-12deg) rotateX(5deg); } 50% { transform: perspective(900px) rotateY(8deg) rotateX(-2deg); } }@keyframes va-shine { 0% { background-position: 120% 0; } 55%, 100% { background-position: -60% 0; } }@keyframes va-scan { 0% { background-position: 0 -120%; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { background-position: 0 120%; opacity: 0; } }
 
-
-@media (max-width: 860px)   { .v-auth { height: 250px; } }
 
 /* 01 Authenticate: label centred, callouts around it */
-.v-auth { position: relative; width: 100%; height: 100%; min-height: 290px; display: block; }
 
-
-@media (max-width: 860px)   { .v-auth { height: 260px; } }
 
 /* 01 Authenticate: the real Checko label, with its 3D pattern magnified */
-.v-auth { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 1.6vw, 18px); }@keyframes va-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.012); } }@keyframes va-scan { 0% { background-position: 0 -130%; opacity: 0; } 8% { opacity: .85; } 88% { opacity: .85; } 100% { background-position: 0 130%; opacity: 0; } }
+@keyframes va-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.012); } }@keyframes va-scan { 0% { background-position: 0 -130%; opacity: 0; } 8% { opacity: .85; } 88% { opacity: .85; } 100% { background-position: 0 130%; opacity: 0; } }
 
-
-@media (max-width: 860px)   { .v-auth { height: auto; min-height: 0; } }
-
-
-@media (max-width: 860px)   {
-
-  .v-auth { height: auto; gap: 12px; }
-
-  .v-engage { width: 100%; gap: 8px; }
-
-  .v-trace { width: 100%; } .v-trace > svg { min-height: 190px; }
-
-  .v-ins { grid-template-columns: 1fr; gap: 10px; }
-}
-.v-trace > svg { padding: 10px 6px; box-sizing: border-box; }
-.v-trace > svg { padding: 16px 8px; }
-
-
-@media (max-width: 860px)   {
-  .v-trace > svg { min-height: 215px; }
-}
 
 /* trust bar: the strip must be clipped to its column, and the loop must shift
    exactly one row (items + gaps), or the run breaks after the last logo */
@@ -1255,7 +1027,6 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 @keyframes cp-pop { 40% { transform: scale(1.25); } }@keyframes cp-hit { 40% { transform: scale(.88); } 100% { transform: scale(1); } }@keyframes cp-stroke { to { stroke-dashoffset: 0; } }@keyframes cp-fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 
-
 /* ---- responsive ---- */
 @media (max-width: 1100px)   {
   .cp-rail { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -1339,7 +1110,7 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 
 
 /* insights: compact on small screens */
-@media (max-width: 700px)   { .vix-num { font-size: 22px; } .vix-mid { font-size: 18px; } .vix-spark { height: 32px; } }
+
 
 /* ---- logo marquee: two identical groups, so the loop closes on any screen width ---- */
 .tb-track { display: flex; width: max-content; gap: 0; animation: tb-slide 70s linear infinite; }
@@ -1408,7 +1179,6 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 .bot-body { padding-bottom: 6px; }
 
 
-
 /* ============ phones: the rails behave like an app ============ */
 @media (max-width: 760px)   {
 .yt-rail,.kc-rail {
@@ -1439,7 +1209,6 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 }
 
 
-
 /* the top nav gets tight before it wraps */
 @media (max-width: 1120px)   {
   .nav > ul { gap: clamp(10px, 1.4vw, 18px); }
@@ -1463,7 +1232,6 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 .solutions { padding: clamp(40px, 4.5vw, 64px) 0 0; }
 
 
-
 /* --- everywhere else: a clean stack --- */
 @media (max-width: 1100px), (max-height: 660px)   {
   .solutions { --cw: auto; padding-bottom: 0; }
@@ -1471,18 +1239,17 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 }
 
 
-
 /* one column: copy, then the picture, with one rhythm down the card */
 @media (max-width: 860px)   {
   .sx-kick b { min-width: 27px; height: 27px; font-size: 11.5px; }
   .sx-copy h3 { font-size: clamp(16px, 4.3vw, 19px); }
-  .v-auth { aspect-ratio: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .v-trace { max-width: 420px; }
-  .v-ins { gap: 10px; }
+  
+  
+  
 }
 
 /* the authenticate visual hugs its label and chips — it was being held open by an old aspect ratio */
-.v-auth { aspect-ratio: auto; height: auto; width: min(100%, 460px); margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+
 .cp-sub { font-family: var(--sans); font-weight: 600; letter-spacing: -.005em; }
 
 
@@ -1686,12 +1453,11 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
   .sx2-frame.pinned .sx2-feat li { font-size: 14px; }
   .sx2-frame.pinned .sx2-cta { margin-top: 16px; padding: 10px 20px; }
   /* the phone claims the gutter back so its list still fits on a short pane */
-  .sx2-frame.pinned .veg-phone { height: min(calc(100% - 18px), 468px); }
-  .sx2-frame.pinned .veg-scr { padding-top: 26px; }
+  
+  
 }
 .sx2-frame.pinned .sx2-pane > * { transform: scale(.96); opacity: 0; transition: transform .6s var(--ease-out), opacity .5s var(--ease-out); }
 .sx2-frame.pinned .sx2-panel.on .sx2-pane > * { transform: none; opacity: 1; }
-
 
 
 /* small screens: no pin, the four products stack; the tab row is not needed */
@@ -1711,7 +1477,6 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
   .sx2-pane > * { max-width: 100%; }
   .sx2-feat { grid-template-columns: 1fr; }
 }
-
 
 
 /* ==================================================================
@@ -1755,18 +1520,17 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
 .sx2 .sx2-pane.k-insights::before { inset: clamp(10px, 1.6vw, 22px); background: radial-gradient(55% 45% at 80% 22%, rgba(201, 150, 43, .18), transparent 70%), linear-gradient(155deg, #3e0f1c 0%, #5e1729 55%, #7a1f35 100%); }
 /* trace: the isometric diorama earns a bigger stage than the generic 520px pane cap gives it */
 .sx2 .sx2-pane.k-trace { padding: clamp(10px, 1.6vw, 22px); }
-.sx2 .sx2-pane.k-trace > .v-trace { max-width: none; width: 100%; height: 100%; }
+
 /* insights: same deal — the dot-map + signal cards earn the full pane instead of a 520px island.
  * v-ins paints its own full-bleed wine background, so the pane's notched ::before card (which
  * sat inset from the padding edge) is turned off here — two mismatched insets were leaving a
  * sliver of the page background showing through at the top. */
 .sx2 .sx2-pane.k-insights { padding: clamp(10px, 1.6vw, 22px); }
-.sx2 .sx2-pane.k-insights > .v-ins { max-width: none; width: 100%; height: 100%; }
+
 /* authenticate / engage: same full-bleed treatment, same inset-matched padding to avoid a gap */
 .sx2 .sx2-pane.k-auth { padding: clamp(10px, 1.6vw, 22px); }
-.sx2 .sx2-pane.k-auth > .v-auth { max-width: none; width: 100%; height: 100%; }
+
 .sx2 .sx2-pane.k-engage { padding: clamp(10px, 1.6vw, 22px); }
-.sx2 .sx2-pane.k-engage > .v-engage { max-width: none; width: 100%; height: 100%; }
 
 
 @media (max-width: 979px), (max-height: 699px)   { .sx2 .sx2-pane { min-height: 340px; } }
@@ -1836,7 +1600,6 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
 .sx2-feat svg { width: 22px; height: 22px; }
 .sx2-cta { margin-top: clamp(24px, 2.8vw, 36px); padding: 13px 26px; box-shadow: 0 14px 26px -16px currentColor; }
 .sx2-panel .sx2-cta, .sx2-panel .sx2-cta:hover { border-color: transparent; }
-
 
 
 /* The Knowledge Centre card is picture over words with no surface of its own, so a drop-shadow on
