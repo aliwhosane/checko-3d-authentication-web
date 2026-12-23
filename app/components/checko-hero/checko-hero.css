@@ -84,3 +84,14 @@
 }
 @media (prefers-reduced-motion:reduce){.ck-hero .ck-copy h1 .ck-ch{transition:none}}
 .ck-hero .ck-hud{display:none!important}
+
+/* second beat: two lines that trade places as you scroll (initCheckoHeroDuo in init.js) */
+.ck-hero .ck-duo{position:absolute;left:0;right:0;top:0;height:0;visibility:hidden;will-change:transform,opacity}
+.ck-hero .ck-duo p{position:absolute;left:50%;top:0;width:max-content;font-family:var(--display,Sora),sans-serif;font-weight:600;letter-spacing:-.042em;line-height:1.02;text-align:center;white-space:nowrap;transform-origin:50% 50%;will-change:transform;
+  text-shadow:0 0 22px rgba(2,12,9,.85),0 0 6px rgba(2,12,9,.6)}
+.ck-hero .ck-duo .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .05em .2em;margin:-.06em -.05em -.2em}
+.ck-hero .ck-duo .w i{display:inline-block;font-style:normal;transform:translateY(108%)}
+@media (max-width:699px){.ck-hero .ck-duo .r{display:block}}
+/* an even, full-width shade in place of the dark patch behind the text */
+.ck-hero .ck-scrim{background:linear-gradient(180deg,rgba(2,12,9,0) 14%,rgba(2,12,9,.7) 40%,rgba(2,12,9,.7) 60%,rgba(2,12,9,0) 86%)}
+.ck-hero .ck-g{color:#6ccb63}

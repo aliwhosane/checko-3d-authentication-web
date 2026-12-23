@@ -53,7 +53,7 @@ export function Contact() {
         <ul className="contact-points">
           <li><Tick />A walkthrough built around your category</li>
           <li><Tick />Sample labels to test on your packaging</li>
-          <li><Tick />A quote for your volumes and integrations</li>
+          <li><Tick />A quote based on your business requirements.</li>
         </ul>
       </div>
       <ContactForm />

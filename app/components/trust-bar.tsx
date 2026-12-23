@@ -23,10 +23,11 @@ const LOGOS = [
 ] as const;
 
 const STATS = [
-  { value: '400M+', label: 'Products protected' },
-  { value: 'Patented', label: 'In the US & India' },
-  { value: 'IIT Kanpur & NCE Flexe', label: 'Where innovation took shape' },
-  { value: 'Fortune 500', label: 'Companies that have trusted us' },
+  // `\n` marks where each label breaks, so all four labels take the same two lines
+  { value: '400M+', label: 'Products Protected\nBy Checko' },
+  { value: 'Patented', label: 'Technology in\nthe US & India' },
+  { value: 'IIT Kanpur', label: 'Where innovation\ntook shape' },
+  { value: 'Fortune 500', label: 'Companies already\ntrust Checko' },
 ];
 
 
@@ -64,7 +65,7 @@ export default function TrustBar() {
           {STATS.map(s => (
             <div className="tb-stat" key={s.value + s.label}>
               <dt>{s.value}</dt>
-              <dd>{s.label}</dd>
+              <dd>{s.label.split('\n').map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}</dd>
             </div>
           ))}
         </dl>

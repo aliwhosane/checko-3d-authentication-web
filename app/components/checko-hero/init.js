@@ -265,3 +265,66 @@ export default function initCheckoHero(root, { assetBase = "/checko-hero", shade
     removeEventListener("pointermove", onMove);
   };
 }
+
+/* Hero, second beat. Two lines share the screen and trade places as you scroll:
+   "Helping brands protect what matters most." opens large with "The consumers who trust them." small beneath it, then the
+   first steps back and the second grows to fill the width. The green passes with the emphasis, from one line to the other.
+   The line then holds while the relief zooms past, so the screen is never empty before the label arrives.
+   initCheckoHeroDuo(root) wires up the [data-duo] block inside `root` and returns a cleanup function. */
+export function initCheckoHeroDuo(hero) {
+  const duo = hero.querySelector("[data-duo]");
+  if (!duo) return () => {};
+  const [L1, L2] = duo.querySelectorAll("p"), K1 = L1.querySelector(".k"), K2 = L2.querySelector(".k");
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t), out = t => 1 - Math.pow(1 - t, 3), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // share of the hero's scroll: words in, the swap, and the way out
+  const IN = [.2, .27], SWAP = [.3, .425], OUT = [.52, .575];
+  const IVORY = [247, 245, 240], GREEN = [108, 203, 99], QUIET = [150, 182, 168];
+  const col = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(",")})`;
+  // wrap each word in an <i> so it can rise inside its clipped .w box
+  const words = [L1, L2].map(l => [...l.querySelectorAll(".w")].map(w => {
+    if (!w.firstElementChild) { const i = document.createElement("i"); i.textContent = w.textContent; w.textContent = ""; w.appendChild(i); }
+    return w.firstElementChild;
+  }));
+  let dead = false, raf = 0, q = 0, h1 = 0, h2 = 0, first = true, shown = -1;
+
+  // each line is set at its largest size, so it is only ever scaled down and stays sharp
+  function size() {
+    const phone = innerWidth < 700, max = Math.min(innerWidth * (phone ? .8 : .68), 1080);
+    [L1, L2].forEach(l => {
+      l.style.fontSize = "100px";
+      const w = Math.max(l.scrollWidth, l.getBoundingClientRect().width / (l._s || 1));
+      l.style.fontSize = Math.min(max / w * 100, innerHeight * (phone ? .075 : .17)).toFixed(2) + "px";
+    });
+    h1 = L1.offsetHeight; h2 = L2.offsetHeight; shown = -1;
+  }
+  function draw(p) {
+    const m = io(seg(p, ...SWAP)), small = .5, s1 = lerp(1, small, m), s2 = lerp(small, 1, m), gap = lerp(.24, .2, m) * Math.min(h1, h2) + 8;
+    const total = h1 * s1 + gap + h2 * s2, x = ease(seg(p, ...OUT)), y1 = -total / 2 + h1 * s1 / 2, y2 = total / 2 - h2 * s2 / 2;
+    duo.style.opacity = (1 - x).toFixed(3);
+    duo.style.transform = `scale(${(1 + x * .22).toFixed(4)})`;
+    duo.style.visibility = p < IN[0] - .01 || x >= 1 ? "hidden" : "visible";
+    L1._s = s1; L2._s = s2;
+    L1.style.transform = `translate(-50%,-50%) translateY(${y1.toFixed(2)}px) scale(${s1.toFixed(4)})`;
+    L2.style.transform = `translate(-50%,-50%) translateY(${y2.toFixed(2)}px) scale(${s2.toFixed(4)})`;
+    const c = ease(seg(p, SWAP[0] + .02, SWAP[1] - .02));
+    L1.style.color = col(IVORY, QUIET, c); K1.style.color = col(GREEN, QUIET, c);
+    L2.style.color = col(QUIET, IVORY, c); K2.style.color = col(QUIET, GREEN, c);
+    // the words rise into place one after another
+    const n = words[0].length + words[1].length; let k = 0;
+    words.forEach(ws => ws.forEach(i => { const t = out(seg(seg(p, ...IN), k / n * .6, k / n * .6 + .4)); i.style.transform = `translateY(${((1 - t) * 108).toFixed(1)}%)`; k++; }));
+  }
+  function frame() {
+    if (dead) return;
+    raf = requestAnimationFrame(frame);
+    const r = hero.getBoundingClientRect(), room = r.height - innerHeight, p = motion && room > 0 ? clamp(-r.top / room) : 1;
+    q = first || !motion ? p : lerp(q, p, .14); if (Math.abs(p - q) < 1e-4) q = p; first = false;
+    if (q !== shown) { draw(q); shown = q; }
+  }
+  addEventListener("resize", size);
+  size();
+  if (document.fonts) document.fonts.ready.then(() => { if (!dead) size(); });
+  frame();
+  return () => { dead = true; cancelAnimationFrame(raf); removeEventListener("resize", size); };
+}

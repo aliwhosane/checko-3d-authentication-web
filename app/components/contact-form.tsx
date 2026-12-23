@@ -4,7 +4,22 @@ import { useEffect, useState } from 'react';
 import { industries } from '../content';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
-const INTERESTS = ['Book a demo', 'Book sample labels', 'Pricing'];
+const INTERESTS = ['Book a demo', 'Get Free Samples', 'Get a Quote'];
+/** Submit button text for each option in INTERESTS, in the same order. */
+const SUBMIT = ['Book my demo', 'Get my free samples', 'Get my quote'];
+/** Optional "Monthly volume" choices. To drop the field, delete this list and the block marked "monthly volume" below. */
+const VOLUMES = ['Under 10,000', '10,000 – 1 lakh', '1 lakh – 10 lakh', 'Over 10 lakh', 'Not sure yet'];
+
+/** 7–15 digits; only digits, spaces, dashes and a leading + allowed (kept in step with app/api/lead/route.ts). */
+const phoneOk = (v: string) => /^\+?[\d\s-]+$/.test(v.trim()) && (v.match(/\d/g) || []).length >= 7 && (v.match(/\d/g) || []).length <= 15;
+/** Checks the browser's own rules can't express, shown through the normal validation bubble. */
+function checkFields(form: HTMLFormElement) {
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement | null;
+  const set = (n: string, bad: boolean, msg: string) => { const i = el(n); if (i) i.setCustomValidity(i.value && bad ? msg : ''); };
+  set('name', !el('name')?.value.trim(), 'Please enter your name.');
+  set('company', !el('company')?.value.trim(), 'Please enter your company or brand name.');
+  set('phone', !phoneOk(el('phone')?.value || ''), 'Please enter a phone number with 7 to 15 digits.');
+}
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -26,17 +41,26 @@ export default function ContactForm() {
     return () => window.removeEventListener('checko:lead', take);
   }, []);
 
-  // "Book sample labels" links to #samples: preselect it
+  // "Book sample labels" links to #samples: preselect "Get Free Samples". On page load and on hashchange from the address;
+  // in-page links are caught on click too, because the smooth scroller updates the address with pushState (no hashchange)
+  // and a second click on the same link doesn't change the hash at all.
   useEffect(() => {
-    const sync = () => { if (location.hash === '#samples') setInterest(INTERESTS[1]); else if (location.hash === '#contact') setInterest(INTERESTS[0]); };
+    const pick = (hash: string) => { if (hash === '#samples') setInterest(INTERESTS[1]); else if (hash === '#contact') setInterest(INTERESTS[0]); };
+    const sync = () => pick(location.hash);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+      if (a && a.pathname === location.pathname) pick(a.hash);
+    };
     sync();
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    document.addEventListener('click', onClick, true);
+    return () => { window.removeEventListener('hashchange', sync); document.removeEventListener('click', onClick, true); };
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    checkFields(form);
     if (!form.reportValidity()) return;
     setStatus('sending'); setError('');
     try {
@@ -61,7 +85,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="form-card" onSubmit={submit} noValidate data-sx="rise">
+    <form className="form-card" onSubmit={submit} onInput={e => (e.target as HTMLInputElement).setCustomValidity?.('')} noValidate data-sx="rise">
       <fieldset className="interest">
         <legend>I’d like to</legend>
         {INTERESTS.map(i => (
@@ -72,10 +96,13 @@ export default function ContactForm() {
       </fieldset>
       <div className="field-row">
         <label className="field"><span>Name</span><input name="name" autoComplete="name" required maxLength={120} /></label>
-        <label className="field"><span>Phone number</span><input name="phone" type="tel" autoComplete="tel" required maxLength={30} /></label>
+        <label className="field"><span>Company / brand name</span><input name="company" autoComplete="organization" required maxLength={160} /></label>
       </div>
       <div className="field-row">
         <label className="field"><span>Email</span><input name="email" type="email" autoComplete="email" required maxLength={160} /></label>
+        <label className="field"><span>Phone number</span><input name="phone" type="tel" autoComplete="tel" required maxLength={30} /></label>
+      </div>
+      <div className="field-row">
         <label className="field"><span>Industry</span>
           <select name="industry" required value={industry} onChange={e => setIndustry(e.target.value)}>
             <option value="" disabled>Select your industry</option>
@@ -83,17 +110,24 @@ export default function ContactForm() {
             <option value="Other">Other</option>
           </select>
         </label>
+        {/* monthly volume (optional) */}
+        <label className="field"><span>Monthly volume <em>(optional)</em></span>
+          <select name="volume" defaultValue="">
+            <option value="">Select a range</option>
+            {VOLUMES.map(v => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </label>
       </div>
       <label className="field"><span>LinkedIn <em>(optional)</em></span><input name="linkedin" type="url" inputMode="url" placeholder="https://linkedin.com/in/…" maxLength={200} /></label>
       <label className="field"><span>Message</span><textarea name="message" rows={2} maxLength={2000} placeholder="What do you want to protect?" value={message} onChange={e => setMessage(e.target.value)} /></label>
       <label className="optin">
-        <input type="checkbox" name="newsletter" value="yes" defaultChecked />
+        <input type="checkbox" name="newsletter" value="yes" />
         <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.4 8.2 14 15.5 6.2" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></i>
         <span>Keep me posted: new features, case studies and anti-counterfeiting research.</span>
       </label>
       {/* spam trap: people never see or fill this */}
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button className="button submit" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : interest === INTERESTS[1] ? 'Book my sample labels' : interest === INTERESTS[2] ? 'Get pricing' : 'Book my demo'}</button>
+      <button className="button submit" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : SUBMIT[INTERESTS.indexOf(interest)] || SUBMIT[0]}</button>
       <p className="form-error" role="alert">{status === 'error' ? error : ''}</p>
     </form>
   );
