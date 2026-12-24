@@ -47,7 +47,7 @@ export function SceneAuth() {
 
 /* 02 Engage: everything a scan can open for the customer, on a turning ring of cards you can tilt */
 const CARDS: [string, string, React.ReactNode][] = [
-  ['Product information', 'Whole wheat atta', <div className="mc info" key="i"><i /><i /><i /></div>],
+  ['Product information', 'Toothpaste', <div className="mc info" key="i"><i /><i /><i /></div>],
   ['Demo', 'See how it is made', <div className="mc play" key="p"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span></div>],
   ['AR experience', 'View it at home', <div className="mc cube" key="c"><div className="cb"><i /><i /><i /><i /><i /><i /></div></div>],
   ['Offer for you', '10% off', <div className="mc offer" key="o"><b>10%</b><small>off</small></div>],

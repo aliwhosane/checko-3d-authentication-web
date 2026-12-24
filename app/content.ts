@@ -79,10 +79,10 @@ export type Product = { id: string; name: string; category: string; aspect: numb
 // measured tight to the printed label's edge: the phone frames it, and the HTML label is laid exactly over it
 // v2b: real product photography, each wearing the Checko label
 export const products: Product[] = [
-  { id: 'ind2/fmcg', name: 'Whole wheat atta', category: 'Staples', aspect: 0.7933, tag: [0.78, 0.80, 0.14, 0.0845] as [number, number, number, number] },
-  { id: 'ind2/pharma', name: 'Pain relief tablets', category: 'Pharma', aspect: 1.31, tag: [0.698, 0.129, 0.162, 0.217] as [number, number, number, number] },
-  { id: 'ind2/lub', name: 'Engine oil 10W-40', category: 'Lubricants', aspect: 0.6667, tag: [0.437, 0.261, 0.312, 0.193] as [number, number, number, number] },
-  { id: 'ind2/apparel', name: 'Cotton polo', category: 'Apparel', aspect: 1.495, tag: [0.442, 0.576, 0.176, 0.227] as [number, number, number, number] },
+  { id: 'ind2/nutra', name: 'Protein powder', category: 'Nutraceuticals', aspect: 0.9943, tag: [0.24, 0.242, 0.162, 0.132] },
+  { id: 'ind2/ecom', name: 'Delivery box', category: 'E-commerce', aspect: 1.0972, tag: [0.597, 0.177, 0.163, 0.099] },
+  { id: 'ind2/lub', name: 'Engine oil 20W-40', category: 'Lubricants', aspect: 0.6664, tag: [0.3924, 0.1991, 0.2143, 0.0922] },
+  { id: 'ind2/apparel', name: 'Cotton t-shirt', category: 'Apparel', aspect: 1.4957, tag: [0.4188, 0.3701, 0.1595, 0.1999] },
 ];
 
 export const solutions = [

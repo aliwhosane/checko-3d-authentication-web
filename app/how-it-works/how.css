@@ -243,3 +243,5 @@
 .hwh .c1 { left: 0; top: 10%; } .hwh .c2 { right: 0; top: 42%; animation-delay: -1.6s; } .hwh .c3 { left: 4%; bottom: 8%; animation-delay: -3.2s; }
 @media (prefers-reduced-motion: reduce) { .hwh * { animation: none !important; } }
 .hwh .c { z-index: 3; } .hwh .c2 { right: -2%; }
+
+.hw-pin .prod .pulse { left: 66.8%; top: 39.7%; width: 14.7%; height: 18%; }

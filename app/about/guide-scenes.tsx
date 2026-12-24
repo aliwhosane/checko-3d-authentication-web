@@ -47,7 +47,7 @@ export function SceneSimple() {
               <svg className="sc-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" /><path d="m20 33 8 8 16-17" /></svg>
               <div><b>Genuine product</b><small>Verified just now</small></div>
             </div>
-            <div className="sc-item"><img src="/assets/ind-belt/fmcg.webp" alt="" /><div><b>Whole wheat atta</b><small>1 kg · A0000001</small></div></div>
+            <div className="sc-item"><img src="/assets/ind-belt/fmcg.webp" alt="" /><div><b>Toothpaste</b><small>150 g · A0000001</small></div></div>
             <div className="sc-rows"><span><Tick />3D pattern matched</span><span><Tick />Verified in the app</span></div>
           </div>
           <i className="sc-home" />

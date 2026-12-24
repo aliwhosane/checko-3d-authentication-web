@@ -113,12 +113,16 @@ export default function ScanDemo() {
       const nowInView = sr.height > 0 && visible / sr.height >= 0.4;
       if (nowInView !== lastInView) { lastInView = nowInView; setInView(nowInView); }
       const W = sg.clientWidth, s = st.current, co = camOffset();
-      const p = products[s.index], slotEl = sg.querySelector<HTMLElement>('.ps-centre');
+      const p = products[s.index], slotEl = sg.querySelector<HTMLElement>('.ps-centre:not(.ps-ghost)');
       // between products, there's a frame where no element carries '.ps-centre' yet; recomputing
       // without it would fall back to a rough stage-wide estimate and the label would jump off the
       // pack for that instant, so it keeps the last real measurement instead until the next one lands
       const L = slotEl ? labelBox(p, W, slotEl) : s.lastL ?? labelBox(p, W, null);
       s.lastL = L;
+      // where the label will be once the incoming pack has landed (an invisible copy of the centre slot, without the
+      // slide): the phone heads there directly, instead of chasing the label down while the pack slides in
+      const ghostEl = sg.querySelector<HTMLElement>('.ps-ghost');
+      const T = ghostEl ? labelBox(p, W, ghostEl) : L;
       const dk = dock.current;
       const tl = tagLabel.current;
       // a little larger than the printed label's box, so none of the printed one shows round the edges
@@ -128,7 +132,7 @@ export default function ScanDemo() {
       let tx: number, ty: number;
       if (s.x < 0) { s.x = REST.x * W; s.y = REST.y * W; }
       if (!s.vis) { s.x = REST.x * W; s.y = REST.y * W; s.lastPhase = -1; tx = s.x; ty = s.y; }   // off screen: wait at the rest spot
-      else if (s.drag) { tx = Math.max(0, Math.min(W - ps.offsetWidth, s.gx)); ty = Math.max(0, Math.min(sg.clientHeight - ps.offsetHeight, s.gy)); }   // stays inside the stage
+      else if (s.drag) { tx = Math.max(0, Math.min(W - ps.offsetWidth, s.gx)); ty = Math.max(-0.06 * W, Math.min(sg.clientHeight - ps.offsetHeight, s.gy)); }   // stays inside the stage
       else if (now < holdUntil.current && !s.onLabel) { tx = s.x; ty = s.y; }        // just let go: stay put for a moment
       else if (s.phase >= 4) { tx = REST.x * W; ty = REST.y * W; }                    // lift away
       else {
@@ -137,7 +141,7 @@ export default function ScanDemo() {
         const el0 = (now - s.phaseT) / 1000;
         const amp = s.phase === 0 && !reduced ? Math.max(0, 1 - el0 / 1.2) : 0;
         const sw = amp * amp;
-        tx = L.cx - co.x + Math.cos(el0 * 4.1 + 1) * W * 0.11 * sw; ty = L.cy - co.y + Math.sin(el0 * 3.1) * W * 0.07 * sw;
+        tx = T.cx - co.x + Math.cos(el0 * 4.1 + 1) * W * 0.11 * sw; ty = T.cy - co.y + Math.sin(el0 * 3.1) * W * 0.07 * sw;
       }
       const k = s.drag ? 1 - Math.exp(-dt * 13) : 1 - Math.exp(-dt * (reduced ? 60 : 9));
       const px = s.x;
@@ -255,6 +259,8 @@ export default function ScanDemo() {
               </div>
             );
           })}
+          {/* invisible: the centre slot's final place, for the phone to aim at while a pack is still sliding in */}
+          <div className="ps ps-centre ps-ghost" data-tall={product.aspect < 0.8 ? '' : undefined} aria-hidden="true" />
           <div ref={tagLabel} className={`sd-label${docked ? ' on' : ''}`} dangerouslySetInnerHTML={{ __html: labelArt }} />
           <span ref={dock} className="label-dock" data-label-dock />
 

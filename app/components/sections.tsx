@@ -27,6 +27,7 @@ export function Hero() {
           <a className="button secondary" href="#samples">Book sample labels</a>
         </div>
         <p className="assurance reveal" style={{ '--i': 4 } as React.CSSProperties}>
+          <svg className="assurance-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
           Works with any smartphone, in any light. No special hardware.
         </p>
         <p className="stores reveal" style={{ '--i': 5 } as React.CSSProperties}>

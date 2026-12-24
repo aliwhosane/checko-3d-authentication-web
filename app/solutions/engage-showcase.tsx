@@ -79,7 +79,7 @@ export default function EngageShowcase({ title, body, chips }: { title: React.Re
                 <div className="pf1">
                   <div className="pf1-img"><img src="/assets/ind-belt/fmcg.webp" alt="" /><i className="k k1" /><i className="k k2" /><i className="k k3" /><i className="k k4" /><i className="beam" /></div>
                   <div className="pf1-side">
-                    <div className="hd"><b>Whole Wheat Atta</b><span>Net Wt. 1 kg</span></div>
+                    <div className="hd"><b>Toothpaste</b><span>Net Wt. 150 g</span></div>
                     <ul><li><s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg></s>Product information</li><li><s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg></s>Demos</li><li><s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg></s>AR/VR</li><li><s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg></s>Offers</li></ul>
                   </div>
                 </div>

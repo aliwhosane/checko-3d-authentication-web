@@ -24,7 +24,7 @@ const DATA: D[] = [
     { k: 'fmcg', s: 'FMCG', n: 'FMCG', w: 'Protects everyday shoppers',
       h1: "Every genuine purchase leads to a life protected.", h2: "The most familiar products can hide the least familiar fakes.",
       b1: "Let consumers, retailers and distributors verify products, protect public health and keep unsafe counterfeits out of circulation.", b2: "Turn every pack into a point of verification, a loyalty touchpoint and another reason for shoppers to come back.",
-      u: ['auth', 'trace', 'geo', 'loyal', 'engage'], a: 'Whole wheat atta pack carrying a Checko label' },
+      u: ['auth', 'trace', 'geo', 'loyal', 'engage'], a: 'Toothpaste pack carrying a Checko label' },
     { k: 'pharma', s: 'Pharma', n: 'Pharma', w: 'Protects patients',
       h1: "Protecting the integrity of every dose.", h2: "A medicine is only as trustworthy as what's inside it.",
       b1: "Enable patients, pharmacists and healthcare professionals to verify medicines at the pack level, protecting confidence in every dose.", b2: "Put medicine provenance, batch visibility and product information within reach of every patient.",

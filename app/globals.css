@@ -141,6 +141,7 @@ h1, #hero-title { font-family: var(--display); font-weight: 500; font-size: clam
 .assurance { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--body); margin: 28px 0 0; }
 /* Scan to verify: body copy in full black (the word reveal fades opacity, so it still ends at full black) */
 #verify .intro-text, #verify .assurance { color: var(--char); }
+#verify .assurance-icon { flex: none; color: var(--evergreen, #0d4d35); }
 .live-dot { flex: none; width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 5px #eaf5e8; margin: 0 4px; }
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 14px 0 0; font-size: 13px; color: var(--body); }
 .store { display: inline-flex; line-height: 0; transition: transform .2s var(--ease-out, ease-out); }
@@ -334,6 +335,7 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
   .intro-text { font-size: 16px; }
   .actions .button { flex: 1 1 auto; }
   .assurance { font-size: 12px; align-items: flex-start; }
+  #verify .assurance-icon { margin-top: -1px; }
   .live-dot { margin-top: 5px; }
   /* let the demo use the full width of the screen */
   .visual { width: calc(100% + 2 * var(--pad)); max-width: none; margin-inline: calc(-1 * var(--pad)); }
@@ -375,6 +377,7 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 .scan-real .ps-next { left: 77%; top: 40cqw; width: 21%; height: 22cqw; z-index: 0; opacity: .5; filter: blur(.6px); }
 .scan-real .ps-exit { left: -45%; top: 6cqw; width: 40%; height: 50cqw; opacity: 0; }
 .scan-real .ps-wait { left: 104%; top: 40cqw; width: 21%; height: 22cqw; opacity: 0; transition: none; }
+.scan-real .ps-ghost { visibility: hidden; transition: none; pointer-events: none; }
 .scan-real .phone-pos { position: absolute; left: 0; top: 0; width: calc(38.7cqw * .55); height: calc(79cqw * .55); z-index: 3; will-change: transform; touch-action: auto; }
 .scan-real .phone-pos.can-drag { cursor: default; }
 .scan-real .phone-pos.dragging { cursor: default; }
@@ -922,6 +925,8 @@ button.kc-card:hover .kc-open { text-decoration: underline; text-underline-offse
 
 @media (min-width: 861px)   {
   .scan-real .visual-stage { aspect-ratio: 600 / 512; }
+  /* the tall atta pack sits a little higher, so the phone scanning its low label doesn't reach as far down */
+  .scan-real .ps-centre[data-tall] { top: 1cqw; }
 }
 
 /* the problem section carries apricot, not pink */
@@ -1638,3 +1643,6 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
   #solutions .sx2-frame.pinned .sx2-feat svg { width: min(calc(24px * var(--s)), 42px); height: min(calc(24px * var(--s)), 42px); }
   #solutions .sx2-frame.pinned .sx2-cta { margin: calc(24px * var(--s)) 0 0; font-size: min(calc(12.5px * var(--s)), 20px); padding: calc(10px * var(--s)) calc(20px * var(--s)); }
 }
+
+.px .tg, .cam-label, .sd-label, .hw-pin .prod .tag { display: none; }
+#verify .visual-stage { overflow-x: clip; overflow-y: visible; }

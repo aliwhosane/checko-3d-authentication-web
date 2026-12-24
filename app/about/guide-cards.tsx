@@ -89,7 +89,7 @@ export function Phone() {
           <div className="abp-sheet">
             <span className="abp-bigok"><Tick /></span>
             <b>Genuine product</b>
-            <small>Whole wheat atta · verified just now</small>
+            <small>Toothpaste · verified just now</small>
           </div>
         </div>
       </div>
