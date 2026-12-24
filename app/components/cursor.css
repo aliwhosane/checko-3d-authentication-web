@@ -23,14 +23,6 @@ html.ck-dk #ck-shade { border-color: #0000008c; }
 html.ck-dk #ck-ring.is-hot { background: #ffffff1f; border-color: #fff; }
 #ck-ring.is-hot::after { opacity: 0; transform: scale(0); }
 
-#ck-ring .ck-tick { position: absolute; width: 13px; height: 13px; fill: none; stroke: #4eab47;
-  stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 14; stroke-dashoffset: 14; opacity: 0;
-  transition: stroke-dashoffset .26s cubic-bezier(.2,.8,.2,1), opacity .3s .32s; }
-html.ck-dk #ck-ring .ck-tick { stroke: #7be070; }
-#ck-ring.is-pop .ck-tick { stroke-dashoffset: 0; opacity: 1;
-  transition: stroke-dashoffset .26s cubic-bezier(.2,.8,.2,1), opacity 0s; }
-
 /* the sheen layer, injected into each surface */
 .ck-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   opacity: var(--cka, 0); z-index: 1; }

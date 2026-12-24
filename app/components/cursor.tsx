@@ -34,7 +34,6 @@ export default function Cursor() {
     ring.id = 'ck-ring';
     ring.className = 'ck-cur';
     ring.setAttribute('aria-hidden', 'true');
-    ring.innerHTML = '<svg class="ck-tick" viewBox="0 0 14 14"><path d="M2 7.4l3 3L12 3.6"/></svg>';
     const shade = document.createElement('div');
     shade.id = 'ck-shade';
     shade.className = 'ck-cur';
@@ -150,16 +149,7 @@ export default function Cursor() {
     document.addEventListener('pointerleave', leave);
     addEventListener('blur', leave);
     addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') pressed = true; });
-    let popT = 0;
-    addEventListener('pointerup', () => {
-      if (!pressed) return;
-      pressed = false;
-      clearTimeout(popT);
-      ring.classList.remove('is-pop');
-      void ring.offsetWidth;
-      ring.classList.add('is-pop');
-      popT = window.setTimeout(() => ring.classList.remove('is-pop'), 380);
-    });
+    addEventListener('pointerup', () => { pressed = false; });
 
     /* ---- each frame: the lamp, the sheen, the pointer ---- */
     const ease = rm.matches ? 1 : 0.16;
@@ -241,7 +231,6 @@ export default function Cursor() {
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(pending);
-      clearTimeout(popT);
       mo.disconnect();
       io.disconnect();
       removeEventListener('pointermove', onMove);

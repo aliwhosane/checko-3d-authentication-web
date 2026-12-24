@@ -16,28 +16,28 @@ gsap.registerPlugin(ScrollTrigger);
 /** The four products, in the order they appear. */
 type Kind = 'auth' | 'engage' | 'trace' | 'insights';
 /** Copy for each product tab/panel. `n` is the position number, `q` the question, `strong` an optional emphasised line. */
-const CARDS: { kind: Kind; n: string; name: string; q: string; body: string; strong?: string; cta: string; label: string; href: string }[] = [
+const CARDS: { kind: Kind; n: string; name: string; q: string; h: [string, string, string]; body: string; strong?: string; cta: string; label: string; href: string }[] = [
   {
     kind: 'auth', n: '01', name: 'Checko Authenticate', label: 'Authenticate', href: '/solutions#authenticate',
-    q: 'Can your product prove it’s genuine?',
+    q: 'Can your product prove it’s genuine?', h: ['Can your product', '', 'prove it’s genuine?'],
     body: 'Checko’s tactile 3D label uses AI to distinguish genuine depth from a flat copy, instantly proving authenticity.',
     strong: 'Any smartphone. Anytime. Anywhere.', cta: 'Explore Checko Authenticate',
   },
   {
     kind: 'engage', n: '02', name: 'Checko Engage', label: 'Engage', href: '/solutions#engage',
-    q: 'Can your product talk to your customers?',
+    q: 'Can your product talk to your customers?', h: ['Can your product talk', '', 'to your customers?'],
     body: 'Connect with customers through every genuine purchase — with warranty registration, loyalty programmes, product demos, offers and personalised experiences.',
     cta: 'Explore Checko Engage',
   },
   {
     kind: 'trace', n: '03', name: 'Checko Trace', label: 'Trace', href: '/solutions#trace',
-    q: 'Can you trust every step of your supply chain?',
+    q: 'Can you trust every step of your supply chain?', h: ['Can you trust every step', '', 'of your supply chain?'],
     body: 'Authenticate products as they move through the supply chain — from factory to shelf. Verify movement at every stage and identify diversion, tampering or anomalies before they become bigger problems.',
     cta: 'Explore Checko Trace',
   },
   {
     kind: 'insights', n: '04', name: 'Checko Insights', label: 'Insights', href: '/solutions#insights',
-    q: 'Are you listening to every signal?',
+    q: 'Are you listening to every signal?', h: ['Are you listening', 'to ', 'every signal?'],
     body: 'Turn product interactions into actionable market intelligence. Understand genuine demand, discover consumer behaviour, identify suspicious activity and see what is happening across regions in real time.',
     cta: 'Explore Checko Insights',
   },
@@ -102,7 +102,7 @@ function useTicketCut(host: React.RefObject<HTMLDivElement | null>) {
   }, [host]);
 }
 
-/** Finds the largest text scale at which each panel's copy still fits the height of its animation. */
+/** Shrinks each panel's copy (never past the design's size) when it would not fit beside its animation. */
 function useCopyFit(host: React.RefObject<HTMLDivElement | null>, pinned: boolean) {
   useEffect(() => {
     const el = host.current;
@@ -117,12 +117,15 @@ function useCopyFit(host: React.RefObject<HTMLDivElement | null>, pinned: boolea
       if (!kids.length || room <= 0) return;
       // the copy's natural height, to the fraction of a pixel: each item's height plus its top margin
       // (rect heights ignore the rise-in transform, and fractions keep the button from ending a pixel past the card)
-      const natural = () => kids.reduce((h, k, i) => h + k.getBoundingClientRect().height + (i ? parseFloat(getComputedStyle(k).marginTop) : 0), 0);
-      let lo = 0.9, hi = 2.1;
+      const natural = () => kids.reduce((h, k, i) => { const ks = getComputedStyle(k); return h + k.getBoundingClientRect().height + (i ? parseFloat(ks.marginTop) : 0) + (i < kids.length - 1 ? parseFloat(ks.marginBottom) : 0); }, 0);
+      // the design's sizes are scale 1; only shrink when the copy would not fit beside the animation
+      copy.style.setProperty('--fit', '1');
+      if (natural() <= room + 0.5) return;
+      let lo = 0.6, hi = 1;
       for (let n = 0; n < 12; n++) {
         const mid = (lo + hi) / 2;
         copy.style.setProperty('--fit', String(mid));
-        if (natural() <= room) lo = mid; else hi = mid;
+        if (natural() <= room + 0.5) lo = mid; else hi = mid;
       }
       // the largest scale that still fits
       copy.style.setProperty('--fit', lo.toFixed(4));
@@ -239,7 +242,7 @@ export default function Solutions() {
                   <SolutionViz kind={c.kind} on={live} />
                 </div>
                 <div className="sx2-copy">
-                  <h3>{c.q}</h3>
+                  <h3>{c.h[0]}<br />{c.h[1]}<span className="g">{c.h[2]}</span></h3>
                   <p className="sx2-body">{c.body}</p>
                   <ul className="sx2-feat">
                     {FEAT[c.kind].map(([d, t]) => <li key={t}><Ico d={d} />{t}</li>)}
