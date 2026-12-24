@@ -1,0 +1,23 @@
+/* Home page FAQ ("Good questions. Straight answers."). Card style is the one on How it works. Scoped to .fa */
+.fa{max-width:1320px;margin:0 auto;padding:100px clamp(20px,4vw,57.6px);color:#0b1f1a;font-family:var(--sans,"Inter",sans-serif)}
+.fa *{box-sizing:border-box}
+.fa h2,.site-shell .fa h2{max-width:none;margin:0 0 38px;font:600 clamp(32px,3.34vw,48px)/1.08 var(--display,"Sora",sans-serif);letter-spacing:-.01em;color:#0b1f1a}
+.fa h2 span{color:#2f7a56;background:none;padding:0}
+.fa-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+.fa-c{display:grid;gap:12px}
+.fa details{background:#fff;border:1px solid #0d4d3516;border-radius:22px;box-shadow:0 16px 26px -22px #0b1f1a66}
+.fa details[open]{border-color:transparent;background:linear-gradient(100deg,#0d4d35,#1a6643 55%,#2b8244) border-box;color:#fff;box-shadow:0 22px 34px -22px #0d4d35b3}
+.fa details[hidden],.fa-more[hidden]{display:none}
+.fa summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-radius:22px;list-style:none;font:600 clamp(17px,1.4vw,20px)/1.45 var(--display,"Sora",sans-serif)}
+.fa summary::-webkit-details-marker{display:none}
+.fa summary:focus-visible,.fa-more:focus-visible{outline:2px solid #2f7a56;outline-offset:2px}
+.fa summary i{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#0d4d35}
+.fa summary i:before,.fa summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#fff}
+.fa summary i:after{transform:rotate(90deg)}
+.fa details[open] summary i{background:#fff}
+.fa details[open] summary i:before,.fa details[open] summary i:after{background:#0d4d35;transform:none}
+.fa details p{margin:0;padding:0 60px 22px 22px;font-size:16px;line-height:1.7;color:#fff}
+.fa-more{grid-column:1/-1;justify-self:center;margin-top:26px;min-height:46px;padding:12px 24px;border:1.5px solid #0d4d35;border-radius:99px;background:#fff;color:#0d4d35;font:500 15px/1.3 var(--sans,"Inter",sans-serif);cursor:pointer}
+.fa-more:hover{background:#0d4d35;color:#fff}
+@media (max-width:979px){.fa{padding-block:56px}.fa h2,.site-shell .fa h2{margin-bottom:26px}}
+@media (max-width:759px){.fa-l{grid-template-columns:minmax(0,1fr);gap:10px}.fa-c{display:contents}.fa-more{order:999;margin-top:14px}.fa h2 span{display:block}.fa details p{padding-right:22px}}

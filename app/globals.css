@@ -1623,3 +1623,18 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
 /* watch: four across, dropping to three then two as the room goes */
 @media (max-width: 980px) { .yt-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .yt-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Solutions: text scales up to fill the height of the animation */
+@media (min-width: 980px) and (min-height: 700px) {
+  /* the words sit 6px inside the card's top edge and 18px inside its bottom edge */
+  #solutions .sx2-frame.pinned .sx2-copy { --s: var(--fit, 1.3); justify-content: space-between; padding-top: calc(clamp(10px, 1.6vw, 22px) + 6px); padding-bottom: calc(clamp(10px, 1.6vw, 22px) + 18px); }
+  #solutions .sx2-frame.pinned .sx2-copy > * { flex-shrink: 0; }
+  #solutions .sx2-frame.pinned .sx2-copy h3 { margin: 0; max-width: none; font-size: min(calc(31px * var(--s)), 58px); line-height: 1.1; }
+  /* trim the space above the capitals, so the heading's visible top meets the card's top edge */
+  #solutions .sx2-frame.pinned .sx2-copy h3 { text-box: trim-start cap alphabetic; }
+  #solutions .sx2-frame.pinned .sx2-body { margin: calc(14px * var(--s)) 0 0; max-width: none; font-size: min(calc(14.5px * var(--s)), 26px); line-height: 1.6; }
+  #solutions .sx2-frame.pinned .sx2-feat { margin: calc(14px * var(--s)) 0 0; max-width: none; padding: calc(13px * var(--s)) 0 0; gap: calc(15px * var(--s)) calc(12px * var(--s)); }
+  #solutions .sx2-frame.pinned .sx2-feat li { gap: 11px; min-height: 0; font-size: min(calc(11.9px * var(--s)), 22px); line-height: 1.3; }
+  #solutions .sx2-frame.pinned .sx2-feat svg { width: min(calc(24px * var(--s)), 42px); height: min(calc(24px * var(--s)), 42px); }
+  #solutions .sx2-frame.pinned .sx2-cta { margin: calc(24px * var(--s)) 0 0; font-size: min(calc(12.5px * var(--s)), 20px); padding: calc(10px * var(--s)) calc(20px * var(--s)); }
+}

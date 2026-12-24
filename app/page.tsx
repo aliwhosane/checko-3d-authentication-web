@@ -17,6 +17,7 @@ import TrustBar, { LogoStrip } from './components/trust-bar';
 import Shorts from './components/shorts';
 import Testimonials from './components/testimonials';
 import Knowledge from './components/knowledge';
+import HomeFaq from './components/home-faq';
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
           <Shorts />
           <Testimonials />
           <Knowledge />
+          <HomeFaq />
           <Contact />
           <LogoStrip />
         </main>

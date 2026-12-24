@@ -102,6 +102,45 @@ function useTicketCut(host: React.RefObject<HTMLDivElement | null>) {
   }, [host]);
 }
 
+/** Finds the largest text scale at which each panel's copy still fits the height of its animation. */
+function useCopyFit(host: React.RefObject<HTMLDivElement | null>, pinned: boolean) {
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const copies = [...el.querySelectorAll<HTMLElement>('.sx2-copy')];
+    const fit = () => copies.forEach(copy => {
+      copy.style.removeProperty('--fit');
+      if (!pinned) return;
+      const cs = getComputedStyle(copy);
+      const room = copy.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const kids = [...copy.children] as HTMLElement[];
+      if (!kids.length || room <= 0) return;
+      // the copy's natural height, to the fraction of a pixel: each item's height plus its top margin
+      // (rect heights ignore the rise-in transform, and fractions keep the button from ending a pixel past the card)
+      const natural = () => kids.reduce((h, k, i) => h + k.getBoundingClientRect().height + (i ? parseFloat(getComputedStyle(k).marginTop) : 0), 0);
+      let lo = 0.9, hi = 2.1;
+      for (let n = 0; n < 12; n++) {
+        const mid = (lo + hi) / 2;
+        copy.style.setProperty('--fit', String(mid));
+        if (natural() <= room) lo = mid; else hi = mid;
+      }
+      // the largest scale that still fits
+      copy.style.setProperty('--fit', lo.toFixed(4));
+    });
+    fit();
+    // again after a resize (the panel height follows the window) and once the web fonts have loaded
+    let raf = 0;
+    const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+    const ro = new ResizeObserver(again);
+    ro.observe(el);
+    el.querySelectorAll('.sx2-pane').forEach(p => ro.observe(p));
+    window.addEventListener('resize', again);
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) fit(); });
+    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', again); copies.forEach(c => c.style.removeProperty('--fit')); };
+  }, [host, pinned]);
+}
+
 /** The Solutions section: tabs, one product panel at a time, pinned on wide screens. */
 export default function Solutions() {
   const frame = useRef<HTMLDivElement>(null);
@@ -115,6 +154,7 @@ export default function Solutions() {
   const curR = useRef(0);                           // mirror of `cur` readable inside the scroll callback
   const N = CARDS.length;
   useTicketCut(stageHost);
+  useCopyFit(stageHost, pinned);
 
   // the tab row's height decides how much is left for the panel; it moves with width, so it is measured
   useEffect(() => {
