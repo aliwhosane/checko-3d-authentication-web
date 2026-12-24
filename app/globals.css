@@ -1646,3 +1646,9 @@ body, .site-shell { background: transparent !important; }#main > section, #main 
 
 .px .tg, .cam-label, .sd-label, .hw-pin .prod .tag { display: none; }
 #verify .visual-stage { overflow-x: clip; overflow-y: visible; }
+
+/* Navigation bar: full width and flush with the top of the window. Its contents line up with the page's
+   standard container (max 1320px, side padding var(--pad)), like the sections below it. */
+.header, .header.scrolled { top: 0; }
+.header-inner { width: 100%; border-radius: 0; padding-inline: max(var(--pad), calc((100% - 1320px) / 2 + var(--pad))); box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+@media (max-width: 560px) { .header { top: 0; } }
