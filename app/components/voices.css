@@ -47,4 +47,5 @@
 .vx-head .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #0d4d3522; color: #0d4d35; font: 600 12px/1 var(--font-sans), Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin: 0; }
 .vx-head .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4eab47; }
 .vx-head h2 { font: 600 clamp(32px, 4.2vw, 52px)/1.06 var(--font-display), system-ui, sans-serif; letter-spacing: -.02em; color: #0b1f1a; }
-#main section.vx .vx-head h2 .hl { color: #0b1f1a; -webkit-text-fill-color: #0b1f1a; background: none; padding-bottom: 0; font-weight: inherit; }
+/* second line in the site's heading green, like the other homepage headings */
+#main section.vx .vx-head h2 .hl { display: block; color: #2f7a56; background: none; padding-bottom: 0; font-weight: inherit; }

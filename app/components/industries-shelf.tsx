@@ -86,7 +86,6 @@ const ICON: Record<string, string> = {
 /** Display names of the use cases. */
 const LABEL: Record<string, string> = { auth: 'Authentication', trace: 'Track and trace', geo: 'Geo-fencing', loyal: 'Secure loyalty', engage: 'Customer engagement', warranty: 'Warranty registration' };
 const N = DATA.length;
-const two = (k: number) => (k < 9 ? '0' : '') + (k + 1);
 const src = (d: D) => `/assets/industries/${d.k}.webp`;
 /** The headline and description for the chosen VERSION, falling back to V1 when that version is empty. */
 const head = (d: D) => (VERSION === 'v2' && d.h2) || d.h1;
@@ -144,7 +143,6 @@ export default function IndustriesShelf() {
           <div className="ish-shot">
             <i className="c tl" aria-hidden="true" /><i className="c tr" aria-hidden="true" /><i className="c bl" aria-hidden="true" /><i className="c br" aria-hidden="true" />
             <i key={`b${run}`} className="beam" aria-hidden="true" />
-            <span className="ish-num">{two(i)} / {N}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img key={`p${run}`} className="prod" src={src(d)} alt={d.a} />
             <span className="ish-stamp-row"><span key={`s${run}`} className="ish-stamp"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8fe3a8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Genuine</span></span>
@@ -160,15 +158,6 @@ export default function IndustriesShelf() {
           </div>
         </div>
 
-        <div className="ish-meta">
-          <p className="ish-note">Checko labels work across all of these industries, on almost any pack.</p>
-          <div className="ish-step">
-            <button type="button" aria-label="Previous industry" onClick={() => go(i - 1)}><Svg size={18} d="M19 12H5M11 6l-6 6 6 6" /></button>
-            <span className="ish-count">{two(i)} / {N}</span>
-            <span className="ish-track" aria-hidden="true"><i style={{ width: `${((i + 1) / N) * 100}%` }} /></span>
-            <button type="button" aria-label="Next industry" onClick={() => go(i + 1)}><Svg size={18} d="M5 12h14M13 6l6 6-6 6" /></button>
-          </div>
-        </div>
       </div>
     </section>
   );

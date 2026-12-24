@@ -587,7 +587,7 @@ html.js [data-rv].in, html.js [data-rv-stagger].in > * { opacity: 1; transform: 
 .tb-track { --tb-gap: clamp(28px, 4vw, 52px); gap: var(--tb-gap); }@keyframes tb-slide { to { transform: translateX(calc(-50% - var(--tb-gap) / 2)); } }
 
 /* ============ shorts: a rail of 9:16 videos ============ */
-.shorts { background: #fff; padding: clamp(56px, 7vw, 100px) 0; overflow: clip; }
+.shorts { background: #fff; padding: 0; overflow: clip; }  /* the sections either side already give it room */
 .yt-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 var(--pad); max-width: 1320px; margin: 0 auto clamp(24px, 3vw, 38px); }
 .yt-lead { margin: 0; max-width: 44em; color: var(--body); font-size: var(--t-lead); line-height: 1.6; }
 .yt-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: clamp(16px, 1.8vw, 24px); padding: 4px var(--pad) 10px; max-width: 1320px; margin-inline: auto; }
