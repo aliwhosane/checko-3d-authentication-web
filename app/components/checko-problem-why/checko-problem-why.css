@@ -10,7 +10,8 @@
 .ckl{position:relative}
 .ckl-head{width:var(--w);margin:0 auto}
 .ckx .ckl h2,#main .ckx .ckl h2{font-family:var(--f-d);font-size:clamp(34px,3.7vw,54px);font-weight:600;letter-spacing:-.028em;line-height:1.1;color:var(--ink);text-wrap:balance}
-.ckl h2 .g{display:block;width:fit-content;padding-bottom:.12em;margin-bottom:-.12em;background:linear-gradient(90deg,#0d4d35,#4eab47);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the site's heading green, as a solid colour so the ink dissolve on headings (ink-trail.tsx) can copy it */
+.ckl h2 .g{display:block;color:#2f7a56}
 .ckl-scene{position:relative;height:clamp(400px,54vh,470px);margin-top:clamp(28px,3.2vw,44px)}
 .ckl-fx{position:absolute;left:0;top:-40px;width:100%;height:calc(100% + 100px);pointer-events:none;display:block}
 .ckl-info{position:absolute;left:var(--dnx,600px);right:var(--gut);bottom:14px;display:grid;grid-template-columns:132px minmax(250px,auto) minmax(0,300px);column-gap:36px;align-items:center;justify-content:start}
